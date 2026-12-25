@@ -12,6 +12,7 @@ export type ProfilePost = {
   caption: string;
   image: string;
   locked: boolean;
+  blurred?: boolean;
   likes: number;
   views: number;
 };
@@ -65,8 +66,9 @@ export const profileConfig = {
       id: 'post-01',
       date: 'Today, 9:42 AM',
       caption: 'A little country mood today. Should I keep the hat on?',
-      image: '/IMG-20261225-WA0040.jpg',
+      image: '/IMG-20261225-WA0033.jpg',
       locked: false,
+      blurred: true,
       likes: 684,
       views: 12480,
     },
@@ -182,8 +184,9 @@ export const profileConfig = {
       id: 'post-14',
       date: 'January 16, 2026',
       caption: 'One more for the archive before I disappear into the weekend.',
-      image: '/IMG-20261225-WA0035.jpg',
+      image: '/IMG-20261225-WA0038.jpg',
       locked: true,
+      blurred: true,
       likes: 642,
       views: 11870,
     },

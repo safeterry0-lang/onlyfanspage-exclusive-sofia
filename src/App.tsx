@@ -275,6 +275,12 @@ function SubscribeGate({ onUnlock }: { onUnlock: () => void }) {
 }
 
 function PostCard({ post, onUnlock }: { post: ProfilePost; onUnlock: () => void }) {
+  const imageClassName = post.blurred
+    ? 'post-image subtle-blur'
+    : post.locked
+      ? 'post-image blurred-image'
+      : 'post-image';
+
   return (
     <article className="post-card">
       <div className="post-header">
@@ -298,7 +304,7 @@ function PostCard({ post, onUnlock }: { post: ProfilePost; onUnlock: () => void 
           alt={post.locked ? profileConfig.labels.lockedImageAlt : profileConfig.labels.openImageAlt}
           fallbackLabel={profileConfig.labels.missingImage}
           variant="post"
-          className={post.locked ? 'post-image blurred-image' : 'post-image'}
+          className={imageClassName}
         />
         {post.locked && <LockedOverlay onUnlock={onUnlock} />}
         {!post.locked && <div className="image-tag"><Play size={12} fill="currentColor" /> {profileConfig.labels.previewLabel}</div>}
@@ -322,6 +328,12 @@ function LockedOverlay({ onUnlock }: { onUnlock: () => void }) {
 }
 
 function MediaTile({ post, onUnlock }: { post: ProfilePost; onUnlock: () => void }) {
+  const imageClassName = post.blurred
+    ? 'media-image subtle-blur'
+    : post.locked
+      ? 'media-image blurred-image'
+      : 'media-image';
+
   return (
     <button className="media-tile" onClick={post.locked ? onUnlock : undefined} aria-label={post.locked ? profileConfig.labels.unlock : post.caption}>
       <FallbackImage
@@ -329,7 +341,7 @@ function MediaTile({ post, onUnlock }: { post: ProfilePost; onUnlock: () => void
         alt={post.locked ? profileConfig.labels.lockedImageAlt : profileConfig.labels.openImageAlt}
         fallbackLabel={profileConfig.labels.missingImage}
         variant="media"
-        className={post.locked ? 'media-image blurred-image' : 'media-image'}
+        className={imageClassName}
       />
       {post.locked && <div className="media-lock"><LockKeyhole size={16} /></div>}
       {!post.locked && <div className="media-open"><Play size={13} fill="currentColor" /></div>}
